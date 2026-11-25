@@ -23,8 +23,10 @@ C++20, CMake + Ninja, GoogleTest + CTest, clangd.
 
 ## Review routing
 
-- `cpp-reviewer` and `cpp-build-doctor` should run on the `slow` role once `modelRoles.slow` is configured. Until then they use the default model.
+- `cpp-reviewer` and `cpp-build-doctor` run on `modelRoles.slow` (`lkeap/deepseek/deepseek-v4-pro:high`).
 
 ## Constraints
 
 `.omp/RULES.md` is binding. Read it before editing.
+
+Start omp with the cwd at this repository root. Project agents and skills are discovered cwd-only; launching from a parent directory will not see `.omp/agents` or `.omp/skills`.

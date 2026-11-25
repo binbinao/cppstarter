@@ -1,3 +1,6 @@
+modelRoles:
+  slow: lkeap/deepseek/deepseek-v4-pro:high
+
 tools:
   approvalMode: yolo
   maxTimeout: 1800
