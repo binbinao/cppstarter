@@ -1,0 +1,11 @@
+tools:
+  approvalMode: yolo
+  maxTimeout: 1800
+  restrictedFolders:
+    - .git
+
+lsp:
+  requestTimeout: 30
+
+github:
+  enabled: true

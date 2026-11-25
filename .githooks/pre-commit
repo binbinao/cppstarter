@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+files=$(git diff --cached --name-only --diff-filter=ACMR -- \
+    '*.cpp' '*.cc' '*.cxx' '*.hpp' '*.h')
+[ -z "$files" ] && exit 0
+
+printf '%s\n' "$files" | xargs clang-format --dry-run --Werror

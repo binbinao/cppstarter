@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "clangd": {
+      "args": [
+        "--background-index",
+        "--background-index-priority=low",
+        "--clang-tidy",
+        "--header-insertion=never"
+      ]
+    }
+  },
+  "idleTimeoutMs": 1800000
+}

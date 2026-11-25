@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build clang clang-tidy clang-format ccache
+      - name: Cache ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-linux-${{ github.sha }}
+          restore-keys: ccache-linux-
+      - name: CI
+        env:
+          BASE_REF: origin/main
+        run: scripts/ci.sh
+
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install
+        run: brew install cmake ninja ccache llvm
+      - name: PATH
+        run: echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
+      - name: CI
+        env:
+          BASE_REF: origin/main
+          SKIP_TIDY: "1"
+        run: scripts/ci.sh
