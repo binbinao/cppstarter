@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-while read -r _local_ref _local_sha remote_ref _remote_sha; do
+while read -r _local_ref _local_sha remote_ref remote_sha; do
     if [ "$remote_ref" = "refs/heads/main" ]; then
-        echo "refusing direct push to main; open a PR" >&2
-        exit 1
+        case "$remote_sha" in
+            ""|0000000000000000000000000000000000000000) ;;
+            *)
+                echo "refusing direct push to main; open a PR" >&2
+                exit 1
+                ;;
+        esac
     fi
 done
