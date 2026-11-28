@@ -6,39 +6,67 @@ on:
   pull_request:
 
 jobs:
-  linux:
-    runs-on: ubuntu-24.04
+  ci:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ matrix.timeout }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux
+            os: ubuntu-24.04
+            preset: ci
+            timeout: 15
+          - name: macos
+            os: macos-15
+            preset: ci
+            timeout: 15
+          - name: release-linux
+            os: ubuntu-24.04
+            preset: release
+            timeout: 15
+          - name: release-macos
+            os: macos-15
+            preset: release
+            timeout: 15
+          - name: tsan-linux
+            os: ubuntu-24.04
+            preset: tsan
+            timeout: 20
+          - name: tsan-macos
+            os: macos-15
+            preset: tsan
+            timeout: 20
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Install
+      - name: Install (Linux)
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build clang clang-tidy clang-format ccache
+      - name: Install (macOS)
+        if: runner.os == 'macOS'
+        run: brew install cmake ninja ccache llvm
+      - name: PATH (macOS)
+        if: runner.os == 'macOS'
+        run: echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
+      - name: Use Clang (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          echo "CC=clang" >> "$GITHUB_ENV"
+          echo "CXX=clang++" >> "$GITHUB_ENV"
       - name: Cache ccache
         uses: actions/cache@v4
         with:
-          path: ~/.cache/ccache
-          key: ccache-linux-${{ github.sha }}
-          restore-keys: ccache-linux-
+          path: ${{ runner.os == 'Linux' && '~/.cache/ccache' || '~/Library/Caches/ccache' }}
+          key: ccache-${{ matrix.name }}-${{ github.sha }}
+          restore-keys: ccache-${{ matrix.name }}-
       - name: CI
         env:
           BASE_REF: origin/main
-        run: scripts/ci.sh
-
-  macos:
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Install
-        run: brew install cmake ninja ccache llvm
-      - name: PATH
-        run: echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
-      - name: CI
-        env:
-          BASE_REF: origin/main
-          SKIP_TIDY: "1"
+          CI_PRESET: ${{ matrix.preset }}
+          SKIP_TIDY: ${{ matrix.preset != 'ci' && '1' || '' }}
         run: scripts/ci.sh

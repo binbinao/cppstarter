@@ -2,6 +2,8 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
+preset="${CI_PRESET:-ci}"
+
 base="${BASE_REF:-}"
 if [ -z "$base" ]; then
     if git rev-parse --verify origin/main >/dev/null 2>&1; then
@@ -27,10 +29,10 @@ if [ -n "$files" ]; then
     printf '%s\n' "$files" | xargs clang-format --dry-run --Werror
 fi
 
-cmake --preset ci
-cmake --build --preset ci -j "${JOBS:-$(nproc 2>/dev/null || sysctl -n hw.ncpu)}"
-ctest --preset ci --output-on-failure
+cmake --preset "$preset"
+cmake --build --preset "$preset" -j "${JOBS:-$(nproc 2>/dev/null || sysctl -n hw.ncpu)}"
+ctest --preset "$preset" --output-on-failure
 
 if [ -z "${SKIP_TIDY:-}" ] && [ -n "$tidy_files" ]; then
-    printf '%s\n' "$tidy_files" | xargs clang-tidy -p build/ci
+    printf '%s\n' "$tidy_files" | xargs clang-tidy -p "build/$preset" --warnings-as-errors='*'
 fi
