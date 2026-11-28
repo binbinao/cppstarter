@@ -1,6 +1,7 @@
 ---
 name: cpp-reviewer
 description: Read-only review of C++ diffs for UB, lifetime, concurrency, exception safety, and ABI.
+model: "@slow"
 tools: read, grep, glob, lsp, bash
 ---
 
