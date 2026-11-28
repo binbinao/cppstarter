@@ -101,9 +101,13 @@ Project agents and skills are discovered cwd-only. Launching from a parent direc
 
 ## CI
 
-`.github/workflows/ci.yml` runs:
+`.github/workflows/ci.yml` runs a six-job matrix:
 
-- Linux: Ubuntu 24.04, Clang 18, build, tests, format and tidy checks on changed files.
-- macOS: macOS 15, Apple clang, build and tests.
+| Job | Preset | What it proves |
+|---|---|---|
+| `linux` | `ci` | ASan/UBSan + `-Werror`, tests, changed-file format/tidy |
+| `macos` | `ci` | same on Apple clang |
+| `release-linux` / `release-macos` | `release` | optimized build and tests |
+| `tsan-linux` / `tsan-macos` | `tsan` | ThreadSanitizer build and tests |
 
-Pull requests run diff-scoped format and tidy checks. Direct pushes to an unchanged `main` skip those checks because the diff is empty.
+Linux jobs use Clang 18; macOS uses Apple clang. `scripts/ci.sh` accepts `CI_PRESET` (default `ci`); format and tidy run on changed files only for the `ci` preset. `.github/workflows/quality.yml` runs a weekly (and manually dispatchable) full `clang-tidy` over all tracked C++ sources via `scripts/tidy-all.sh`.
