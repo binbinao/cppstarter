@@ -64,10 +64,10 @@ Project agents and skills are discovered cwd-only. Launching from a parent direc
 
 ## Git workflow
 
-- Work on a branch; `main` is protected locally by `.githooks/pre-push`.
-- Run `scripts/ci.sh` before committing.
-- Push the branch and open a pull request; CI runs on Linux and macOS.
-- Never push directly to `main`; never force-push.
+- `main` is protected remotely: a pull request and the `linux`/`macos` status checks are required.
+- Work on a branch; run `scripts/ci.sh` before committing.
+- Push the branch and open a pull request; merge only after CI is green.
+- Never push directly to `main`; never use `--no-verify`; never force-push.
 
 ## CI
 
