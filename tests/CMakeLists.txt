@@ -9,7 +9,11 @@ FetchContent_Declare(
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-add_executable(cppstarter_tests test_greeter.cpp)
+add_executable(cppstarter_tests test_greeter.cpp test_cli.cpp)
 target_link_libraries(cppstarter_tests PRIVATE cppstarter GTest::gtest_main)
 include(GoogleTest)
 gtest_discover_tests(cppstarter_tests)
+
+add_test(NAME cli_contract
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/cli_test.sh
+                 $<TARGET_FILE:cppstarter_cli>)

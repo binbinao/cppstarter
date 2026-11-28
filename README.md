@@ -25,6 +25,16 @@ scripts/test.sh    # run ctest
 scripts/ci.sh      # full gate: format check, build, test, clang-tidy
 ```
 
+## Usage
+
+```bash
+./build/dev/cppstarter Ada        # Hello, Ada!
+./build/dev/cppstarter --help
+./build/dev/cppstarter --version  # cppstarter 0.1.0
+```
+
+The command exits `0` on success and `2` on usage errors.
+
 Presets:
 
 | Preset | Purpose |
