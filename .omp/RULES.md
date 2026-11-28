@@ -11,5 +11,6 @@
 - No detached threads. Shared mutable state needs a lock or an explicit single-owner design.
 - Public shared-library APIs use a C ABI or pimpl; never pass STL types across the ABI boundary.
 - Every bug fix includes a regression test.
-- Never push directly to `main`. Work on a branch and let CI gate it.
+- Never push directly to `main`. Work on a branch, open a pull request, and let CI gate it.
+- Never use `git push --no-verify`; remote `main` requires a pull request and green CI.
 - Never run `git reset --hard`, `git push --force`, or `rm -rf` without explicit approval.
