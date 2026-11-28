@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if ! command -v clang-format >/dev/null 2>&1 && command -v brew >/dev/null 2>&1; then
+    PATH="$(brew --prefix llvm)/bin:$PATH"
+fi
+
 files=$(git diff --cached --name-only --diff-filter=ACMR -- \
     '*.cpp' '*.cc' '*.cxx' '*.hpp' '*.h')
 [ -z "$files" ] && exit 0
