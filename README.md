@@ -35,6 +35,26 @@ scripts/ci.sh      # full gate: format check, build, test, clang-tidy
 
 The command exits `0` on success and `2` on usage errors.
 
+## Install and consume
+
+```bash
+cmake -S . -B build/release -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+cmake --build build/release
+cmake --install build/release --prefix /tmp/cppstarter
+```
+
+The install prefix contains the `cppstarter` binary, the static library, the public headers, and the CMake package config. A consumer project can then use:
+
+```cmake
+find_package(cppstarter 0.1 CONFIG REQUIRED)
+
+add_executable(app main.cpp)
+target_link_libraries(app PRIVATE cppstarter::cppstarter)
+```
+
+`tests/consumer/` is the checked-in smoke project; `scripts/ci.sh` installs into a temporary prefix, builds that consumer, and runs it.
+
 Presets:
 
 | Preset | Purpose |
