@@ -17,3 +17,7 @@ gtest_discover_tests(cppstarter_tests)
 add_test(NAME cli_contract
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/cli_test.sh
                  $<TARGET_FILE:cppstarter_cli>)
+
+add_test(NAME package_consumer
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/package_test.sh
+                 ${PROJECT_SOURCE_DIR})
